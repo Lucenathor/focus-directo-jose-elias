@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lo Que Aprendí de José Elías (Top Forbes) en 30 Días | FOCUS.</title>
+    <meta name="description" content="Directo GRATIS: Cómo un encuentro con José Elías (Top 49 Forbes España, +900M€) cambió mi negocio en 30 días. 19 de mayo, 19:00h. Solo 1.000 plazas.">
+    <meta property="og:title" content="Lo Que José Elías Me Enseñó Sobre Captar Clientes en 2026">
+    <meta property="og:description" content="Directo GRATIS el 19 de mayo. Solo 1.000 empresas. Estrategias reales de un Top Forbes para tu negocio.">
+    <meta property="og:image" content="foto-jose-elias.jpeg">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --navy: #0B1120;
+            --navy-light: #131D35;
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --white: #FFFFFF;
+            --gray: #94A3B8;
+            --red: #EF4444;
+            --green-whatsapp: #25D366;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy);
+            color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ANIMATED BACKGROUND */
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-particles::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(201,168,76,0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 4s infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+            50% { opacity: 0.6; transform: translateY(-100px) scale(1); }
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER / LOGO */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+        .header img {
+            height: 50px;
+            opacity: 0;
+            animation: fadeDown 0.8s ease forwards;
+        }
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* URGENCY BAR */
+        .urgency-bar {
+            background: linear-gradient(90deg, var(--red), #DC2626);
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            animation: pulse-bg 2s infinite;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+        .urgency-bar span {
+            display: inline-block;
+            animation: shake 3s infinite;
+        }
+        @keyframes shake {
+            0%, 90%, 100% { transform: rotate(0); }
+            92% { transform: rotate(-2deg); }
+            94% { transform: rotate(2deg); }
+            96% { transform: rotate(-2deg); }
+            98% { transform: rotate(2deg); }
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 10px 0 30px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,168,76,0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.3s ease forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 7vw, 42px);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s ease forwards;
+        }
+        .hero h1 .highlight {
+            color: var(--gold);
+            position: relative;
+        }
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 100%; height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .hero-sub {
+            font-size: 17px;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.7s ease forwards;
+        }
+        .hero-sub strong {
+            color: var(--white);
+        }
+
+        /* PHOTO */
+        .photo-section {
+            position: relative;
+            margin: 0 auto 30px;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeUp 1s 0.9s ease forwards;
+        }
+        .photo-section img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,76,0.1);
+        }
+        .photo-caption {
+            position: absolute;
+            bottom: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy-light);
+            border: 1px solid rgba(201,168,76,0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            color: var(--gold-light);
+        }
+
+        /* FORBES BADGE */
+        .forbes-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 30px 0;
+            opacity: 0;
+            animation: fadeUp 0.8s 1.1s ease forwards;
+        }
+        .stat-box {
+            background: var(--navy-light);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+        }
+        .stat-box .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+        }
+        .stat-box .label {
+            font-size: 10px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* CONTENT SECTIONS */
+        .section {
+            margin: 40px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 5vw, 28px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        /* BULLET POINTS */
+        .bullets {
+            list-style: none;
+            padding: 0;
+        }
+        .bullets li {
+            position: relative;
+            padding: 14px 0 14px 36px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .bullets li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0; top: 14px;
+            font-size: 16px;
+        }
+        .bullets li strong {
+            color: var(--gold-light);
+        }
+
+        /* COUNTDOWN */
+        .countdown-section {
+            background: var(--navy-light);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .countdown-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .countdown-item {
+            background: rgba(201,168,76,0.1);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 10px;
+            padding: 12px 16px;
+            min-width: 65px;
+        }
+        .countdown-item .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--white);
+            display: block;
+        }
+        .countdown-item .unit {
+            font-size: 10px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .countdown-date {
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        .countdown-date strong {
+            color: var(--white);
+        }
+
+        /* CTA BUTTON */
+        .cta-wrapper {
+            position: fixed;
+            bottom: 0; left: 0;
+            width: 100%;
+            padding: 16px 20px;
+            background: linear-gradient(to top, var(--navy) 60%, transparent);
+            z-index: 1000;
+            text-align: center;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--green-whatsapp);
+            color: #000;
+            font-size: 16px;
+            font-weight: 800;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 60px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+            transition: all 0.3s ease;
+            animation: cta-pulse 2s infinite;
+        }
+        .cta-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+        }
+        @keyframes cta-pulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 8px 50px rgba(37,211,102,0.6); }
+        }
+        .cta-btn svg {
+            width: 22px; height: 22px;
+            fill: #000;
+        }
+
+        .spots-left {
+            font-size: 12px;
+            color: var(--red);
+            font-weight: 700;
+            margin-top: 8px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* SOCIAL PROOF */
+        .social-proof {
+            text-align: center;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        .social-proof p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        .social-proof .number-joined {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        /* GUARANTEE */
+        .guarantee {
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed rgba(201,168,76,0.3);
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        .guarantee p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        .guarantee strong {
+            color: var(--gold-light);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 40px 0 120px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 40px;
+        }
+        .footer img {
+            height: 40px;
+            margin-bottom: 12px;
+            opacity: 0.7;
+        }
+        .footer p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .forbes-stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+            .stat-box { padding: 12px 6px; }
+            .stat-box .number { font-size: 18px; }
+            .countdown-item { min-width: 55px; padding: 10px 12px; }
+            .countdown-item .num { font-size: 24px; }
+            .cta-btn { font-size: 15px; padding: 14px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="bg-particles">
+        <div class="particle" style="left:10%;top:20%;animation-delay:0s"></div>
+        <div class="particle" style="left:20%;top:60%;animation-delay:1s"></div>
+        <div class="particle" style="left:50%;top:30%;animation-delay:2s"></div>
+        <div class="particle" style="left:70%;top:70%;animation-delay:0.5s"></div>
+        <div class="particle" style="left:85%;top:40%;animation-delay:1.5s"></div>
+        <div class="particle" style="left:30%;top:80%;animation-delay:3s"></div>
+        <div class="particle" style="left:60%;top:15%;animation-delay:2.5s"></div>
+        <div class="particle" style="left:90%;top:85%;animation-delay:0.8s"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <img src="logo.png" alt="FOCUS. Consulting Group">
+    </header>
+
+    <div class="container">
+        <!-- Urgency Bar -->
+        <div class="urgency-bar">
+            <span>⚠️ SOLO 1.000 PLAZAS — SE ESTÁN AGOTANDO ⚠️</span>
+        </div>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-badge">Directo Exclusivo · 19 de Mayo</div>
+            <h1>Lo Que Me Contó <span class="highlight">José Elías</span> Multiplicó Mi Facturación en 30 Días</h1>
+            <p class="hero-sub">
+                Un encuentro con el <strong>Top 49 Forbes España</strong> (+900M€ de patrimonio) me reveló exactamente cómo captar clientes en 2026.<br><br>
+                <strong>Y voy a contártelo TODO en un directo gratuito.</strong>
+            </p>
+        </section>
+
+        <!-- Photo -->
+        <div class="photo-section">
+            <img src="foto-jose-elias.jpeg" alt="Adrián Lucena con José Elías - Top Forbes España">
+            <div class="photo-caption">Adrián Lucena & José Elías · Top 49 Forbes España</div>
+        </div>
+
+        <!-- Forbes Stats -->
+        <div class="forbes-stats">
+            <div class="stat-box">
+                <span class="number">#49</span>
+                <span class="label">Forbes España</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">+900M€</span>
+                <span class="label">Patrimonio</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">+180</span>
+                <span class="label">Empresas</span>
+            </div>
+        </div>
+
+        <!-- What You'll Learn -->
+        <section class="section fade-in">
+            <h2 class="section-title">Lo Que Vas a Descubrir en Este Directo:</h2>
+            <ul class="bullets">
+                <li><strong>Cómo captar clientes potenciales en 2026</strong> — las estrategias que usan los que facturan millones (no las que te cuentan en YouTube)</li>
+                <li><strong>Cómo hacer viral tu negocio</strong> — el método exacto para que te lleguen clientes sin buscarlos, sin depender de anuncios caros</li>
+                <li><strong>Cómo crear embudos de venta que traen clientes con ganas de comprar</strong> — aunque no te conozcan de nada</li>
+                <li><strong>El cambio de mentalidad que me hizo facturar más en 1 mes</strong> que en los 6 anteriores — directamente de la boca de José Elías</li>
+                <li><strong>Cómo mejoré mi calidad de vida como empresario</strong> — trabajando menos horas y ganando más (lo que nadie te dice)</li>
+                <li><strong>Las herramientas de IA que estamos usando en 2026</strong> para automatizar el 80% del trabajo comercial</li>
+            </ul>
+        </section>
+
+        <!-- Pain Points -->
+        <section class="section fade-in">
+            <h2 class="section-title">Si Esto Te Suena, Este Directo Es Para Ti:</h2>
+            <ul class="bullets">
+                <li>Trabajas 12+ horas al día y sientes que <strong>no avanzas</strong></li>
+                <li>Tus clientes llegan por el boca a boca pero <strong>no tienes un sistema</strong> para captar nuevos</li>
+                <li>Has probado anuncios y <strong>has tirado dinero</strong> sin resultados claros</li>
+                <li>Ves a tu competencia crecer y <strong>no entiendes qué hacen diferente</strong></li>
+                <li>Sabes que la IA puede ayudarte pero <strong>no sabes por dónde empezar</strong></li>
+            </ul>
+        </section>
+
+        <!-- Countdown -->
+        <section class="countdown-section fade-in">
+            <div class="countdown-label">El Directo Empieza En:</div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="num" id="days">--</span>
+                    <span class="unit">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="num" id="hours">--</span>
+                    <span class="unit">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="num" id="minutes">--</span>
+                    <span class="unit">Min</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="num" id="seconds">--</span>
+                    <span class="unit">Seg</span>
+                </div>
+            </div>
+            <p class="countdown-date"><strong>Lunes 19 de Mayo · 19:00h</strong> (hora España)</p>
+        </section>
+
+        <!-- Social Proof -->
+        <section class="social-proof fade-in">
+            <p class="number-joined" id="joined-count">847 empresarios ya apuntados</p>
+            <p>Solo quedan <strong style="color:var(--red)" id="spots-remaining">153</strong> plazas de 1.000</p>
+        </section>
+
+        <!-- Guarantee -->
+        <section class="guarantee fade-in">
+            <p>🔒 <strong>100% Gratuito.</strong> Sin venta, sin trucos. Solo contenido puro de lo que aprendí de un Top Forbes. Si no te aporta valor, te sales y ya está.</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <img src="logo.png" alt="FOCUS. Consulting Group">
+            <p>© 2026 FOCUS. Consulting Group · Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <!-- Fixed CTA -->
+    <div class="cta-wrapper">
+        <a href="https://chat.whatsapp.com/K9E9qpUdUX43iyz6TyWQfH" target="_blank" class="cta-btn" id="whatsapp-btn" onclick="trackClick()">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            UNIRME AL DIRECTO GRATIS
+        </a>
+        <p class="spots-left">⚡ Plazas limitadas — Solo 1.000 empresas</p>
+    </div>
+
+    <!-- Analytics Script (Simple tracking) -->
+    <script>
+        // Simple analytics - page views and button clicks
+        (function() {
+            const STORAGE_KEY = 'focus_landing_stats';
+            
+            function getStats() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    return stored ? JSON.parse(stored) : { views: 0, clicks: 0, visitors: [] };
+                } catch(e) {
+                    return { views: 0, clicks: 0, visitors: [] };
+                }
+            }
+            
+            function saveStats(stats) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+                } catch(e) {}
+            }
+
+            // Track page view
+            const stats = getStats();
+            stats.views++;
+            const now = new Date().toISOString();
+            stats.visitors.push({ type: 'view', time: now, ua: navigator.userAgent.substring(0, 100) });
+            saveStats(stats);
+
+            // Track click function (global)
+            window.trackClick = function() {
+                const stats = getStats();
+                stats.clicks++;
+                stats.visitors.push({ type: 'click', time: new Date().toISOString() });
+                saveStats(stats);
+                
+                // Also send to a simple pixel/beacon for server-side tracking
+                try {
+                    const img = new Image();
+                    img.src = 'https://lucenathor.github.io/focus-landing-stats/pixel.gif?event=click&t=' + Date.now();
+                } catch(e) {}
+            };
+
+            // Send view beacon
+            try {
+                const img = new Image();
+                img.src = 'https://lucenathor.github.io/focus-landing-stats/pixel.gif?event=view&t=' + Date.now();
+            } catch(e) {}
+        })();
+
+        // Countdown Timer - 19 May 2026, 19:00 Madrid time
+        function updateCountdown() {
+            const target = new Date('2026-05-19T17:00:00Z'); // 19:00 Madrid (UTC+2)
+            const now = new Date();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in, .section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dynamic social proof counter
+        function animateJoined() {
+            const base = 847;
+            const random = Math.floor(Math.random() * 30);
+            const total = base + random;
+            const remaining = 1000 - total;
+            document.getElementById('joined-count').textContent = total + ' empresarios ya apuntados';
+            document.getElementById('spots-remaining').textContent = remaining;
+        }
+        animateJoined();
+        setInterval(animateJoined, 30000);
+    </script>
+
+    <!-- GoatCounter for real analytics (free, privacy-friendly) -->
+    <script>
+        // Simple hit counter using CountAPI alternative
+        (function() {
+            // Create a unique visit tracking with sessionStorage
+            if (!sessionStorage.getItem('counted')) {
+                sessionStorage.setItem('counted', '1');
+                // Increment view counter via a simple fetch to a free counter API
+                fetch('https://api.countapi.xyz/hit/focus-jose-elias-landing/visits')
+                    .then(r => r.json())
+                    .then(data => {
+                        console.log('Total visits:', data.value);
+                    })
+                    .catch(() => {});
+            }
+        })();
+        
+        // Track WhatsApp button clicks
+        window.trackClick = function() {
+            fetch('https://api.countapi.xyz/hit/focus-jose-elias-landing/clicks')
+                .then(r => r.json())
+                .then(data => {
+                    console.log('Total clicks:', data.value);
+                })
+                .catch(() => {});
+        };
+    </script>
+
+    <!-- Admin stats page (accessible via ?stats=true) -->
+    <script>
+        if (window.location.search.includes('stats=true')) {
+            Promise.all([
+                fetch('https://api.countapi.xyz/get/focus-jose-elias-landing/visits').then(r=>r.json()),
+                fetch('https://api.countapi.xyz/get/focus-jose-elias-landing/clicks').then(r=>r.json())
+            ]).then(([views, clicks]) => {
+                const statsDiv = document.createElement('div');
+                statsDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:20px;z-index:9999;text-align:center;font-family:Inter,sans-serif;border-bottom:2px solid #C9A84C;';
+                statsDiv.innerHTML = `
+                    <h3 style="color:#C9A84C;margin-bottom:10px;">📊 ESTADÍSTICAS EN TIEMPO REAL</h3>
+                    <div style="display:flex;justify-content:center;gap:40px;">
+                        <div><span style="font-size:32px;font-weight:900;">${views.value || 0}</span><br><small style="color:#94A3B8;">Visitas Totales</small></div>
+                        <div><span style="font-size:32px;font-weight:900;color:#25D366;">${clicks.value || 0}</span><br><small style="color:#94A3B8;">Clics WhatsApp</small></div>
+                        <div><span style="font-size:32px;font-weight:900;color:#E8D48B;">${views.value ? ((clicks.value/views.value)*100).toFixed(1) : 0}%</span><br><small style="color:#94A3B8;">Conversión</small></div>
+                    </div>
+                    <p style="margin-top:10px;font-size:12px;color:#666;">Cierra esta barra eliminando ?stats=true de la URL</p>
+                `;
+                document.body.prepend(statsDiv);
+            }).catch(() => {});
+        }
+    </script>
+</body>
+</html>
